@@ -12,70 +12,93 @@ const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="header">
-      <div className="header-container">
+    <>
+      <header className="header">
 
-        {/* Logo */}
-        <div className="logo">
-          <img src="/images/flowers.jpg" alt="flower logo" />
-        </div>
+        <div className="header-container">
 
-        {/* Desktop Navigation */}
-        <nav className="nav-menu">
-          <ul>
-            {NAV_LINKS.map(link => (
-              <li key={link.name}>
-                <a href={link.href}>{link.name}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        {/* Header Actions */}
-        <div className="header-actions">
-
-          {/* Search */}
-          <input
-            type="text"
-            placeholder="Search..."
-            className="search-input"
-          />
-          <button className="btn-search">Search</button>
-
-          {/* Icons */}
-          <div className="icon-group">
-            <a href="#" aria-label="Cart">🛒</a>
-            <a href="#" className="btn-login">Customer Login</a>
+          {/* Logo */}
+          <div className="logo">
+            <img src="/images/flowers.jpg" alt="flower logo" />
           </div>
 
-          {/* 3 Dot Mobile Menu Button */}
-          <div
-            className="mobile-menu-icon"
-            onClick={() => setMenuOpen(!menuOpen)}
-          >
-            ⋮
-          </div>
-        </div>
-      </div>
+          {/* Desktop Navigation */}
+          <nav className="nav-menu">
+            <ul>
+              {NAV_LINKS.map((link) => (
+                <li key={link.name}>
+                  <a href={link.href}>{link.name}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
-      {/* Mobile Dropdown Menu */}
-      {menuOpen && (
-        <div className="mobile-menu">
-          <ul>
-            {NAV_LINKS.map(link => (
-              <li key={link.name}>
-                <a href={link.href} onClick={() => setMenuOpen(false)}>
-                  {link.name}
-                </a>
-              </li>
-            ))}
-            <li>
-              <a href="#">Customer Login</a>
+          {/* Header Actions */}
+          <div className="header-actions">
+
+            <input
+              type="text"
+              placeholder="Search..."
+              className="search-input"
+            />
+
+            <button className="btn-search">
+              Search
+            </button>
+
+            <div className="icon-group">
+              <a href="#">🛒</a>
+              <a href="#" className="btn-login">
+                Customer Login
+              </a>
+            </div>
+
+            {/* Hamburger */}
+            <div
+              className="hamburger"
+              onClick={() => setMenuOpen(!menuOpen)}
+            >
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+
+          </div>
+
+        </div>
+
+      </header>
+
+      {/* Mobile Side Menu */}
+
+      <nav className={`side-menu ${menuOpen ? "open" : ""}`}>
+        <ul>
+          {NAV_LINKS.map((link) => (
+            <li key={link.name}>
+              <a
+                href={link.href}
+                onClick={() => setMenuOpen(false)}
+              >
+                {link.name}
+              </a>
             </li>
-          </ul>
-        </div>
+          ))}
+
+          <li>
+            <a href="#">Customer Login</a>
+          </li>
+        </ul>
+      </nav>
+
+      {/* Overlay */}
+
+      {menuOpen && (
+        <div
+          className="overlay"
+          onClick={() => setMenuOpen(false)}
+        ></div>
       )}
-    </header>
+    </>
   );
 };
 
